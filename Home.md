@@ -4,8 +4,8 @@
 
 Vous trouverez dans ce wiki 2 guides:
 
-- Guide utilisateur
-- Guide développeur
+- Guide de démarrage utilisateur
+- Guide destiné aux développeurs
 
 ## 🐛 Un bug?
 
