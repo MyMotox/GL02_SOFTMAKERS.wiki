@@ -16,7 +16,7 @@ Ouvrez un terminal dans le dossier du projet et installez les dépendances (s'il
 npm install
 ```
 
-### Lancer le logiciel
+**Lancer le logiciel**
 
 Dans le terminal, exécutez :
 
