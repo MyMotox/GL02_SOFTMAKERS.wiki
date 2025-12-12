@@ -74,7 +74,6 @@ Fonctions disponibles :
 Cette fonction permet de filtrer les questions par :
 
 - Mot-clé
-- Type (QCM, Vrai/Faux, réponse courte, etc.)
 - Identifiant (structure Unité → Page → Numéro dans la page)
 
 La recherche affiche une liste organisée permettant d’accéder rapidement à la question souhaitée.
@@ -108,7 +107,6 @@ Le fichier peut ensuite être importé dans Moodle ou dans n’importe quel outi
 ### 🪪 4.5 Générer un fichier vCard
 
 Permet de produire un fichier .vcf contenant les informations de contact du professeur.
-Export conforme à la norme RFC 6350/6868.
 
 ### 🔍 4.6 Vérifier un examen
 
