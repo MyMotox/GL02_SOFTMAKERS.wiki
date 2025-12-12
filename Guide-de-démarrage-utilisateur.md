@@ -49,7 +49,7 @@ Identifiant : jean
 Mot de passe : 2345
 ```
 
-## 📝 3. Menu principal
+## 💻 3. Menu principal
 
 Une fois connecté, un menu interactif apparaît. Naviguez en entrant le numéro correspondant à l’action souhaitée.
 
@@ -67,9 +67,9 @@ Fonctions disponibles :
 10.	Retourner au login
 
 
-## 💻 4. Utilisation des principales fonctions
+## 🤖 4. Utilisation des principales fonctions
 
-### 4.1 Rechercher des questions
+### ❓ 4.1 Rechercher des questions
 
 Cette fonction permet de filtrer les questions par :
 
@@ -79,7 +79,7 @@ Cette fonction permet de filtrer les questions par :
 
 La recherche affiche une liste organisée permettant d’accéder rapidement à la question souhaitée.
 
-### 4.2 Visualiser une question
+### 👁️ 4.2 Visualiser une question
 
 Après sélection, le logiciel affiche :
 
@@ -87,7 +87,7 @@ Après sélection, le logiciel affiche :
 - Toutes les propositions de réponse
 - Le format exact conforme GIFT
 
-### 4.3 Sélectionner des questions pour un examen
+### ✍️ 4.3 Sélectionner des questions pour un examen
 
 Une zone temporaire vous permet d’ajouter des questions au fur et à mesure.
 
@@ -96,7 +96,7 @@ L’outil vérifie que :
 - Aucun doublon n’est ajouté
 - Le nombre final de questions est entre 15 et 20
 
-### 4.4 Générer un examen au format GIFT
+### 🖌️ 4.4 Générer un examen au format GIFT
 
 Une fois la sélection terminée, exportez l’examen :
 
@@ -105,12 +105,12 @@ Une fois la sélection terminée, exportez l’examen :
 
 Le fichier peut ensuite être importé dans Moodle ou dans n’importe quel outil compatible GIFT.
 
-### 4.5 Générer un fichier vCard
+### 🪪 4.5 Générer un fichier vCard
 
 Permet de produire un fichier .vcf contenant les informations de contact du professeur.
 Export conforme à la norme RFC 6350/6868.
 
-### 4.6 Vérifier un examen
+### 🔍 4.6 Vérifier un examen
 
 L’outil vérifie automatiquement :
 
@@ -120,14 +120,14 @@ L’outil vérifie automatiquement :
 
 Affiche ensuite un message clair indiquant la validité ou les erreurs.
 
-### 4.7 Visualiser le profil d’un examen
+### 📊 4.7 Visualiser le profil d’un examen
 
 Le logiciel génère un fichier HTML présentant un histogramme de :
 
 - La répartition des types de questions
 - Les proportions par catégorie
 
-### 4.8 Simuler une passation
+### 📝 4.8 Simuler une passation
 
 Pour les étudiants ou les enseignants :
 
@@ -137,7 +137,7 @@ Pour les étudiants ou les enseignants :
 - Le score
 - Les bonnes et mauvaises réponses
 
-### 4.9 Comparer un profil d’examen à la banque nationale
+### 📈 4.9 Comparer un profil d’examen à la banque nationale
 
 Comparer la distribution des types de questions d’un examen avec :
 
