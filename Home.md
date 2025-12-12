@@ -1,4 +1,4 @@
-# Bienvenue sur le wiki officiel du Projet GL02 A25 SujetB !
+# Bienvenue sur le wiki officiel du Projet GL02 📊 A25 SujetB !
 
 ## ℹ️ Informations
 
