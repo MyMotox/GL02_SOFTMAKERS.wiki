@@ -1,156 +1,347 @@
-# 👤 Guide de démarrage utilisateur
+# 👤 Guide utilisateur - Outil de gestion d'examens GIFT
 
-Outil de gestion et de génération d’examens GIFT – Projet GL02 A25
+**Projet GL02 - Groupe ABBAH - V1.1**  
+Outil de gestion et de génération d'examens au format GIFT
+
+---
 
 ## 📜 Introduction
 
-Cet outil en ligne de commande permet aux enseignants de rechercher, visualiser et sélectionner des questions issues d’une base certifiée, puis de créer des examens au format GIFT, générer une vCard, simuler une passation et analyser des profils d’examens.
+Cet outil en ligne de commande permet aux enseignants de :
+- Rechercher et visualiser des questions issues d'une base certifiée
+- Créer des examens au format GIFT
+- Générer des fiches vCard enseignant
+- Simuler des passations d'examen
+- Analyser et comparer des profils d'examens
 
+---
 
 ## 🔧 1. Installation
 
+### Prérequis
+- **Node.js 18+** : [https://nodejs.org/](https://nodejs.org/)
 
-Ouvrez un terminal dans le dossier du projet et installez les dépendances (s'il y en a) :
+### Installation des dépendances
 
-```powershell
+Ouvrez un terminal à la racine du projet et exécutez :
+
+```bash
 npm install
 ```
 
-**Lancer le logiciel**
+### Deux options d'utilisation
 
-Dans le terminal, exécutez :
-
-```powershell
-node menu.js
+**Option A — Utilisation directe via Node.js**
+```bash
+cd src/cli
+node questionCli.js <commande>
 ```
 
-ou :
-
-```powershell
-npm start
+**Option B — Installation globale (recommandée)**
+```bash
+npm install
+npm i -g
+npm link
+gift <commande>
 ```
 
+Après l'installation globale, vous pouvez utiliser `gift` depuis n'importe quel répertoire.
 
-## 🔑 2. Connexion
+---
 
-Au lancement, une page de connexion s’affiche.
+## 💻 2. Accès rapide - Menu d'aide
 
-Professeur :
+Pour afficher toutes les commandes disponibles :
 
-```
-Identifiant : pierre
-Mot de passe : 1234
-```
-
-Étudiant :
-
-```
-Identifiant : jean
-Mot de passe : 2345
+```bash
+node questionCli.js
+# ou
+node questionCli.js menu
+# ou (si installation globale)
+gift menu
 ```
 
-## 💻 3. Menu principal
+---
 
-Une fois connecté, un menu interactif apparaît. Naviguez en entrant le numéro correspondant à l’action souhaitée.
+## 🔑 3. Fonctionnalités principales
 
-Fonctions disponibles :
+### 📋 3.1 Gestion des questions
 
-1.	Rechercher et afficher des questions
-2.	Créer un examen (GIFT)
-3.	Générer un fichier vCard
-4.	Vérifier la qualité d’un examen
-5.	Visualiser le profil d’un examen (HTML)
-6.	Simuler la passation d’un examen
-7.	Comparer un profil d’examen
-8.	Afficher l’aide
-9.	Gérer les informations personnelles
-10.	Retourner au login
+#### Visualiser une question
 
+Affiche le contenu complet d'une question (texte, réponses, format GIFT).
 
-## 🤖 4. Utilisation des principales fonctions
+```bash
+node questionCli.js view <répertoire> <id>
+```
 
-### ❓ 4.1 Rechercher des questions
+**Exemple :**
+```bash
+node questionCli.js view data "U5 p49 GR2.5"
+```
 
-Cette fonction permet de filtrer les questions par :
+#### Rechercher une question
 
-- Mot-clé
-- Identifiant (structure Unité → Page → Numéro dans la page)
+Recherche des questions par mot-clé dans le texte.
 
-La recherche affiche une liste organisée permettant d’accéder rapidement à la question souhaitée.
+```bash
+node questionCli.js search <répertoire> <texte>
+```
 
-### 👁️ 4.2 Visualiser une question
+**Exemple :**
+```bash
+node questionCli.js search data "Ultimate"
+```
 
-Après sélection, le logiciel affiche :
+---
 
-- Le texte complet de la question
-- Toutes les propositions de réponse
-- Le format exact conforme GIFT
+### 📤 3.2 Création d'examens
 
-### ✍️ 4.3 Sélectionner des questions pour un examen
+#### Sélectionner une question
 
-Une zone temporaire vous permet d’ajouter des questions au fur et à mesure.
+Ajoute une question à votre sélection temporaire pour créer un examen.
 
-L’outil vérifie que :
+```bash
+node questionCli.js select <répertoire> <id>
+```
 
-- Aucun doublon n’est ajouté
-- Le nombre final de questions est entre 15 et 20
+**Exemple :**
+```bash
+node questionCli.js select data "U5 p49 GR2.5"
+```
 
-### 🖌️ 4.4 Générer un examen au format GIFT
+#### Afficher la sélection actuelle
 
-Une fois la sélection terminée, exportez l’examen :
+Visualise toutes les questions actuellement sélectionnées.
 
-- Création d’un fichier .gift
-- Format strictement conforme aux spécifications ABNF du projet
+```bash
+node questionCli.js list
+```
 
-Le fichier peut ensuite être importé dans Moodle ou dans n’importe quel outil compatible GIFT.
+#### Vider la sélection
 
-### 🪪 4.5 Générer un fichier vCard
+Supprime toutes les questions de la sélection en cours.
 
-Permet de produire un fichier .vcf contenant les informations de contact du professeur.
+```bash
+node questionCli.js clear
+```
 
-### 🔍 4.6 Vérifier un examen
+#### Exporter un examen au format GIFT
 
-L’outil vérifie automatiquement :
+Génère un fichier `.gift` conforme aux spécifications ABNF, prêt à être importé dans Moodle.
 
-- L’absence de doublons
-- L’intégrité du format
-- Le respect des 15–20 questions
+```bash
+node questionCli.js export <fichier-sortie>
+```
 
-Affiche ensuite un message clair indiquant la validité ou les erreurs.
+**Exemple :**
+```bash
+node questionCli.js export ./exports/examen.gift
+```
 
-### 📊 4.7 Visualiser le profil d’un examen
+**Note :** L'outil vérifie automatiquement que l'examen contient entre 15 et 20 questions.
 
-Le logiciel génère un fichier HTML présentant un histogramme de :
+---
 
-- La répartition des types de questions
-- Les proportions par catégorie
+### 📝 3.3 Simulation d'examen
 
-### 📝 4.8 Simuler une passation
+Permet de passer un examen interactivement en ligne de commande.
 
-Pour les étudiants ou les enseignants :
+```bash
+node questionCli.js simulate <fichier-examen>
+```
 
+**Exemple :**
+```bash
+node questionCli.js simulate ./exports/examen.gift
+```
+
+**Fonctionnement :**
 - Les questions sont posées une par une
-- L’utilisateur entre ses réponses
-- Un bilan final affiche
-- Le score
-- Les bonnes et mauvaises réponses
+- Entrez vos réponses
+- Un bilan final affiche votre score et les corrections
 
-### 📈 4.9 Comparer un profil d’examen à la banque nationale
+---
 
-Comparer la distribution des types de questions d’un examen avec :
+### 🪪 3.4 Génération de vCard enseignant
 
-- Le profil moyen
-- Le profil d’un ou plusieurs fichiers de la banque nationale
+Crée une fiche de contact au format vCard (`.vcf`) pour un enseignant.
 
-Le logiciel affiche un taux de similarité et un rapport détaillé.
+```bash
+node questionCli.js vcard <version> <prénom> <anniversaire> <email> <téléphone> <organisation> [--out <fichier-sortie>]
+```
 
+**Exemple :**
+```bash
+node questionCli.js vcard "3.0" "Jean" "15/03/1985" "jean.dupont@mail.fr" "0123456789" "UTC" --out ./exports/enseignant.vcf
+```
 
-## 📔 5. Différences avec le cahier des charges
+**Paramètres :**
+- `version` : Version vCard (ex: "3.0")
+- `prénom` : Prénom de l'enseignant
+- `anniversaire` : Date au format JJ/MM/AAAA
+- `email` : Adresse email
+- `téléphone` : Numéro de téléphone
+- `organisation` : Établissement (ex: "UTC")
+- `--out` : Fichier de sortie (optionnel)
 
-- SPEC F2 : Navigation facilitée via Unité → Page → Numéro.
-- SPEC F5 / SPEC F7 : Statistiques présentées dans des formats plus visuels et plus clairs.
+---
 
+### ✓ 3.5 Validation et sécurité
 
-## 🚪 6. Déconnexion
+#### Valider un fichier
 
-Sélectionnez l’option « Retourner au login » pour fermer la session.
+Vérifie la conformité d'un fichier GIFT ou vCard.
+
+```bash
+node questionCli.js validate <fichier>
+```
+
+**Exemple :**
+```bash
+node questionCli.js validate ./exports/examen.gift
+```
+
+**Vérifications effectuées :**
+- Format conforme aux spécifications
+- Absence de doublons
+- Intégrité des données
+
+#### Sécuriser un fichier GIFT
+
+Applique des mesures de sécurité aux données d'un examen.
+
+```bash
+node questionCli.js secure-gift <fichier>
+```
+
+#### Sécuriser un fichier vCard
+
+Applique des mesures de sécurité aux données d'une vCard.
+
+```bash
+node questionCli.js secure-vcard <fichier>
+```
+
+---
+
+### 📊 3.6 Analyse des profils d'examen
+
+#### Générer le profil statistique
+
+Analyse un examen et génère des statistiques sur la répartition des types de questions.
+
+```bash
+node questionCli.js generate-profile <fichier-ou-répertoire>
+```
+
+**Exemple :**
+```bash
+node questionCli.js generate-profile ./data
+```
+
+**Résultat :**
+- Génération d'un graphique Vega-Lite dans `./outputs/`
+- Visualisable sur [https://vega.github.io/editor/](https://vega.github.io/editor/)
+
+#### Comparer deux profils
+
+Compare la distribution des types de questions entre deux sources.
+
+```bash
+node questionCli.js compare-profiles <fichier1> <fichier2>
+```
+
+**Exemple :**
+```bash
+node questionCli.js compare-profiles ./exports/examen.gift ./data
+```
+
+**Utilité :**
+- Comparer un examen avec la banque nationale
+- Vérifier la cohérence de la distribution
+- Obtenir un taux de similarité
+
+---
+
+## 📁 4. Structure des fichiers
+
+```
+├── src/cli/data/          # Banque de questions GIFT
+├── exports/               # Examens et vCards générés
+├── outputs/               # Graphiques Vega-Lite
+```
+
+---
+
+## 🧪 5. Tests
+
+Pour exécuter la suite de tests unitaires Jasmine :
+
+```bash
+npm test
+```
+
+---
+
+## 💡 6. Conseils d'utilisation
+
+### Workflow typique pour créer un examen
+
+1. **Rechercher** des questions pertinentes
+   ```bash
+   node questionCli.js search data "JavaScript"
+   ```
+
+2. **Visualiser** les questions trouvées
+   ```bash
+   node questionCli.js view data "U3 p12 GR1.2"
+   ```
+
+3. **Sélectionner** 15-20 questions
+   ```bash
+   node questionCli.js select data "U3 p12 GR1.2"
+   node questionCli.js select data "U5 p49 GR2.5"
+   # ... (continuez jusqu'à 15-20 questions)
+   ```
+
+4. **Vérifier** la sélection
+   ```bash
+   node questionCli.js list
+   ```
+
+5. **Exporter** l'examen
+   ```bash
+   node questionCli.js export ./exports/mon_examen.gift
+   ```
+
+6. **Valider** le fichier généré
+   ```bash
+   node questionCli.js validate ./exports/mon_examen.gift
+   ```
+
+7. **Analyser** le profil (optionnel)
+   ```bash
+   node questionCli.js generate-profile ./exports/mon_examen.gift
+   ```
+
+---
+
+## 🆘 7. Support
+
+- **Documentation technique** : Consultez le README.md
+- **Code source** : [https://github.com/orgs/ABBAH-GL02/projects/2](https://github.com/orgs/ABBAH-GL02/projects/2)
+- **Équipe** : Chef d'équipe Héléna Chevalier
+
+---
+
+## 📝 8. Notes importantes
+
+- L'identifiant des questions suit le format : **Unité → Page → Numéro** (ex: "U5 p49 GR2.5")
+- Les examens doivent contenir **entre 15 et 20 questions**
+- Les fichiers GIFT sont **compatibles Moodle**
+- Les graphiques nécessitent une **visualisation externe** sur Vega Editor
+
+---
+
+*Projet développé dans le cadre du cours GL02 – Fondements de l'ingénierie logicielle*
